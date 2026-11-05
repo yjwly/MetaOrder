@@ -1,0 +1,31 @@
+/* ================================================================
+   style.css —— 全局基础样式
+   这里只放"所有页面都要遵守"的通用规则，具体页面的样式写在各自组件里
+   ================================================================ */
+
+/* box-sizing: border-box 的意思是：
+   元素的宽度包含了内边距和边框，算尺寸时不用再额外加 padding，布局不容易错位 */
+* {
+  box-sizing: border-box;
+}
+
+/* html、body 和最外层的 #app 都撑满整个窗口高度，
+   这样"高度 100%"在子元素里才能生效（否则父元素没高度，100% 等于 0） */
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* 全局默认字体和文字颜色
+   字体列表是从左往右找：苹果系统用第一个，Windows 用"微软雅黑" */
+body {
+  font-family: -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: #334155;
+  background: #f5f7fa;
+  /* 让字体在屏幕上显示得更细腻（Mac 上效果明显） */
+  -webkit-font-smoothing: antialiased;
+}
