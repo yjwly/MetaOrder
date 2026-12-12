@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    DevExpress 本地 DLL 路径。
+    默认读 WPF\libs\devexpress\，也可以在命令行覆盖：
+      dotnet build -p:DevExpressLibPath="D:\DevExpress 23.2\Components\Bin\NetCore\"
+  -->
+  <PropertyGroup>
+    <DevExpressLibPath Condition="'$(DevExpressLibPath)' == ''">$(MSBuildThisFileDirectory)libs\devexpress\</DevExpressLibPath>
+    <DevExpressLibPath Condition="!HasTrailingSlash('$(DevExpressLibPath)')">$(DevExpressLibPath)\</DevExpressLibPath>
+  </PropertyGroup>
+</Project>

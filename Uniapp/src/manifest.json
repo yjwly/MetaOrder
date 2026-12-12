@@ -1,0 +1,15 @@
+{
+  "name": "元序MES",
+  "appid": "",
+  "description": "MetaOrder 移动端报工与巡检",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "填写微信小程序 AppID",
+    "setting": { "urlCheck": true, "es6": true, "minified": true },
+    "usingComponents": true,
+    "permission": {}
+  },
+  "vueVersion": "3"
+}
