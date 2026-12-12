@@ -5,6 +5,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/login', name: 'login', component: () => import('@/views/login/index.vue'), meta: { public: true } },
   { path: '/register', name: 'register', component: () => import('@/views/register/index.vue'), meta: { public: true } },
   { path: '/', name: 'home', component: () => import('@/views/home/index.vue') },
+  { path: '/demo/list', name: 'demo-list', component: () => import('@/views/demo/list/index.vue'), meta: { public: true } },
   { path: '/:pathMatch(.*)*', redirect: '/' }
   // 业务路由由菜单动态注入，见 src/router/dynamic.ts
 ]

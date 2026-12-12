@@ -33,6 +33,7 @@ npm run build      # 产物 dist/ → 部署到 Nginx html/web-erp
 | `/login` | 账号登录（用户名 / 手机号 / 邮箱同一输入框，deviceType=web） | 已完成，待后端联调 |
 | `/register` | 手机号 / 邮箱注册（验证码 + 协议勾选） | 界面完成，接口待后端提供 |
 | `/` | 工作台占位（登录后落地页） | 占位 |
+| `/demo/list` | 生产工单列表（教学模板：查询/表格/分页/弹窗表单/删除） | 已完成，用假数据 |
 
 ## 后端待补接口（前端已按此契约调用）
 
@@ -50,3 +51,8 @@ POST /api/auth/login        现有接口，需支持 userName 传手机号/邮�
 - `src/layout/`：侧边栏 + 顶栏 + 页签
 - `src/components/ProTable`：列表页统一骨架
 - 登录成功后拉取菜单并 `router.addRoute` 挂载动态路由
+
+## 上手材料
+
+- `docs/Vue3速查表.html`：只讲本项目用得到的六个概念、列表页五件套、十个常见坑、三个练手任务
+- `src/views/demo/list/index.vue`：带逐段注释的列表页模板，接后端只改 `fetchList()` 里两行

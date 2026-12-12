@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vue3 速查表 · MetaOrder 前端上手</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --text: #334155;
+    --mute: #64748b;
+    --line: #e5eaf3;
+    --bg: #f5f8fd;
+    --card: #ffffff;
+    --blue: #2563eb;
+    --blue-soft: #eef4fe;
+    --code-bg: #0e1a30;
+    --code-text: #d6e2f5;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+
+  nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 28px 18px 28px 0;
+  }
+  nav .nav-title { display: block; font-size: 12px; letter-spacing: 2px; color: var(--mute); margin: 0 0 12px 12px; }
+  nav a {
+    display: block;
+    padding: 7px 12px;
+    margin-bottom: 2px;
+    color: var(--text);
+    font-size: 13.5px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+  }
+  nav a:hover { background: #eaf0fa; text-decoration: none; }
+  nav a.active { color: var(--blue); background: var(--blue-soft); border-left-color: var(--blue); font-weight: 600; }
+  nav .nav-sub { display: block; padding-left: 26px; font-size: 12.5px; color: var(--mute); }
+
+  main { padding: 34px 0 90px 12px; min-width: 0; }
+
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 30px;
+    margin-bottom: 26px;
+  }
+  header.hero h1 { margin: 0; font-size: 26px; letter-spacing: 1px; color: var(--ink); }
+  header.hero p { margin: 10px 0 0; color: var(--mute); font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badges span {
+    font-size: 12px;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border-radius: 999px;
+    padding: 3px 12px;
+  }
+
+  section { margin-bottom: 30px; scroll-margin-top: 20px; }
+  section h2 {
+    font-size: 19px;
+    color: var(--ink);
+    margin: 0 0 6px;
+    padding-left: 12px;
+    border-left: 4px solid var(--blue);
+    line-height: 1.3;
+  }
+  section > p.lead { margin: 0 0 16px 16px; font-size: 13.5px; color: var(--mute); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+  .card h3 em { font-style: normal; font-size: 12px; color: var(--blue); background: var(--blue-soft); border-radius: 5px; padding: 2px 8px; margin-right: 8px; vertical-align: 2px; }
+  .card p { margin: 8px 0; font-size: 14px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  pre {
+    margin: 12px 0 0;
+    padding: 14px 16px;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  pre .c { color: #6b86ab; }
+  pre .k { color: #ff9ecd; }
+  pre .s { color: #a4e7a0; }
+  pre .f { color: #7cc7ff; }
+
+  code.inline {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: #eef2f9;
+    color: #1d4ed8;
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font-weight: 500; font-size: 12.5px; background: #fafcff; }
+  td code { font-family: var(--mono); font-size: 12.5px; color: #b91c1c; }
+
+  ul.tight { margin: 8px 0 0; padding-left: 20px; }
+  ul.tight li { font-size: 14px; margin-bottom: 6px; }
+
+  .tip {
+    border-left: 3px solid #f59e0b;
+    background: #fffbeb;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: #78350f;
+    margin-top: 12px;
+  }
+  .tip b { color: #92400e; }
+
+  .plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 4px; }
+  .plan .day { background: #fafcff; border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; }
+  .plan .day b { display: block; font-size: 13px; color: var(--blue); margin-bottom: 6px; }
+  .plan .day span { display: block; font-size: 13px; color: var(--text); }
+
+  footer { color: var(--mute); font-size: 12.5px; text-align: center; margin-top: 40px; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; max-height: none; padding: 16px 16px 0; border-bottom: 1px solid var(--line); }
+    nav .nav-title { margin-left: 0; }
+    main { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav id="toc">
+    <span class="nav-title">目录</span>
+    <a href="#plan">① 三天上手计划</a>
+    <a href="#six">② 只学这六件事</a>
+    <a href="#six-ref">ref / reactive</a>
+    <a href="#six-model">v-model</a>
+    <a href="#six-for">v-if / v-for</a>
+    <a href="#six-computed">computed</a>
+    <a href="#six-event">事件与函数</a>
+    <a href="#six-comp">组件与 slot</a>
+    <a href="#page">③ 一个列表页的五件套</a>
+    <a href="#map">④ 目录地图</a>
+    <a href="#errors">⑤ 十个常见坑</a>
+    <a href="#tasks">⑥ 三个练手任务</a>
+    <a href="#where">⑦ 遇到问题查哪里</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>Vue3 速查表</h1>
+      <p>只讲 MetaOrder 前端现在用得到的那部分：看完能看懂现有页面、能照着加一个业务列表页。原理性的东西先跳过。</p>
+      <div class="badges">
+        <span>Vue 3.5</span>
+        <span>Element Plus</span>
+        <span>TypeScript</span>
+        <span>组合式 API</span>
+      </div>
+    </header>
+
+    <!-- ===== ① 计划 ===== -->
+    <section id="plan">
+      <h2>① 三天上手计划</h2>
+      <p class="lead">每天两小时，不追求看完文档，只追求"改得动、跑得起来"。</p>
+      <div class="card">
+        <div class="plan">
+          <div class="day">
+            <b>第 1 天：建立反馈回路</b>
+            <span>跑起来 <code class="inline">npm run dev</code>，打开 /login，把标题、按钮文字、主色改一遍，看热更新。目的是敢改、改错了能撤回。</span>
+          </div>
+          <div class="day">
+            <b>第 2 天：读登录页</b>
+            <span>把 <code class="inline">views/login/index.vue</code> 从第一行读到末行，对照本页六个概念逐条找出来。读不懂的地方只记下来，不深挖。</span>
+          </div>
+          <div class="day">
+            <b>第 3 天：改示例列表页</b>
+            <span>打开 /demo/list，把列名换成你业务里的字段，加一个查询条件。这一步做完，普通增删改查页就能自己写了。</span>
+          </div>
+        </div>
+        <div class="tip"><b>别做的事：</b>不要从"Vue 响应式原理""虚拟 DOM diff"开始学，也不要现在就啃 Pinia 源码和 Vite 插件。这些等你写完第五个页面再回来看，十分钟就懂了。</div>
+      </div>
+    </section>
+
+    <!-- ===== ② 六个概念 ===== -->
+    <section id="six">
+      <h2>② 只学这六件事</h2>
+      <p class="lead">ERP 页面 90% 的代码就是这六件事的组合。每一条都配了项目里真实的写法。</p>
+
+      <div class="card" id="six-ref">
+        <h3><em>01</em>ref / reactive：页面上会变的数据</h3>
+        <p>区别只有一句话：<b>基本类型和数组用 ref（读写要 .value），对象用 reactive（直接点属性）</b>。模板里 ref 会自动解包，所以界面上不用写 .value。</p>
+<pre><span class="c">// 登录页里的真实写法</span>
+<span class="k">const</span> loading = <span class="f">ref</span>(<span class="k">false</span>)              <span class="c">// 布尔：用 ref</span>
+<span class="k">const</span> form = <span class="f">reactive</span>({ userName: <span class="s">''</span>, password: <span class="s">''</span> })  <span class="c">// 对象：用 reactive</span>
+
+<span class="c">// 在 script 里读：form.userName、loading.value</span>
+<span class="c">// 在 template 里读：form.userName、loading（不用 .value）</span>
+<span class="k">function</span> <span class="f">submit</span>() {
+  loading.value = <span class="k">true</span>        <span class="c">// script 里必须写 .value</span>
+}</pre>
+        <div class="tip">最容易踩的坑：在 script 里写 <code class="inline">if (loading)</code> 判断恒为 true，因为 <code class="inline">loading</code> 是个对象，永远是"存在"的。要写 <code class="inline">loading.value</code>。</div>
+      </div>
+
+      <div class="card" id="six-model">
+        <h3><em>02</em>v-model：输入框和变量双向绑定</h3>
+        <p>加了 v-model，输入框里打字就自动写进变量，改变量页面也跟着变。所有表单都靠它。</p>
+<pre>&lt;el-input v-model=<span class="s">"form.userName"</span> placeholder=<span class="s">"请输入用户名"</span> /&gt;
+&lt;el-select v-model=<span class="s">"query.status"</span>&gt; ... &lt;/el-select&gt;
+&lt;el-checkbox v-model=<span class="s">"remember"</span>&gt;记住我&lt;/el-checkbox&gt;</pre>
+        <p>分页组件要用带参数的写法：<code class="inline">v-model:current-page="query.pageIndex"</code>，这是"绑定到组件的某个 prop"，别写成 <code class="inline">v-model="query.pageIndex"</code>。</p>
+      </div>
+
+      <div class="card" id="six-for">
+        <h3><em>03</em>v-if / v-for：条件显示和循环</h3>
+        <p>v-if 决定这段要不要渲染，v-for 决定这段重复几遍。<b>v-for 一定要带 :key</b>，不然列表增删会串行。</p>
+<pre><span class="c">&lt;!-- 循环：从字典生成下拉选项，别手写三个 el-option --&gt;</span>
+&lt;el-option v-<span class="k">for</span>="(item, key) in statusMap" :key="key" :label="item.label" :value="key" /&gt;
+
+<span class="c">&lt;!-- 条件：没有数据时显示空状态 --&gt;</span>
+&lt;el-empty v-<span class="k">if</span>="!rows.length" description="暂无数据" /&gt;
+&lt;el-table v-<span class="k">else</span> :data="rows" /&gt;</pre>
+      </div>
+
+      <div class="card" id="six-computed">
+        <h3><em>04</em>computed：跟着别人自动算出来的值</h3>
+        <p>依赖变了它自己重算，不用你手动更新。注册页用它按页签切换校验规则；表格里用它算总页数。</p>
+<pre><span class="k">const</span> rules = <span class="f">computed</span>(() =&gt; ({
+  account: mode.value === <span class="s">'phone'</span>
+    ? [{ required: <span class="k">true</span>, message: <span class="s">'请输入手机号'</span> }]
+    : [{ required: <span class="k">true</span>, message: <span class="s">'请输入邮箱'</span> }]
+}))</pre>
+        <div class="tip">computed 里<b>不要写赋值和请求</b>（不要产生副作用），它只负责"算"。要请求就放函数里，让事件去调。</div>
+      </div>
+
+      <div class="card" id="six-event">
+        <h3><em>05</em>事件：@click 调函数</h3>
+        <p>界面上的一切动作最后都落到一个普通函数上。<b>函数里写 <code class="inline">async / await</code> 就不会出现"按钮转圈转不停"。</b></p>
+<pre>&lt;el-button :loading="submitting" @click="onSubmit"&gt;保存&lt;/el-button&gt;
+
+<span class="k">async function</span> <span class="f">onSubmit</span>() {
+  <span class="k">try</span> {
+    <span class="k">await</span> <span class="f">save</span>(form)      <span class="c">// 等接口回来再往下走</span>
+    ElMessage.<span class="f">success</span>(<span class="s">'已保存'</span>)
+  } <span class="k">finally</span> {
+    submitting.value = <span class="k">false</span>  <span class="c">// 一定复位，否则报错后一直转圈</span>
+  }
+}</pre>
+      </div>
+
+      <div class="card" id="six-comp">
+        <h3><em>06</em>组件与 slot：把重复的部分抽出来</h3>
+        <p><code class="inline">&lt;slot /&gt;</code> 就是"在这里留个坑，用的时候往里塞内容"。项目的登录页和注册页共用一个左侧品牌区，就是靠它。</p>
+<pre><span class="c">&lt;!-- AuthLayout.vue：外壳，内容区域留坑 --&gt;</span>
+&lt;main class="auth__main"&gt;&lt;slot /&gt;&lt;/main&gt;
+
+<span class="c">&lt;!-- login/index.vue：用外壳，把卡片塞进坑里 --&gt;</span>
+&lt;AuthLayout&gt;
+  &lt;section class="auth-card"&gt; ...登录表单... &lt;/section&gt;
+&lt;/AuthLayout&gt;</pre>
+        <p>传数据用 <code class="inline">props</code>（父给子），传事件用 <code class="inline">emit</code>（子叫父）。现在不用深究，先会"用"就行。</p>
+      </div>
+    </section>
+
+    <!-- ===== ③ 页面五件套 ===== -->
+    <section id="page">
+      <h2>③ 一个列表页的五件套</h2>
+      <p class="lead">打开 <code class="inline">http://localhost:5173/demo/list</code> 边看边对照。这个文件是给你照着改的模板，注释密度很高。</p>
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th style="width:110px">部分</th><th>作用</th><th style="width:34%">接后端时改哪里</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span>查询条</span></td><td><span>关键字、状态下拉、查询/重置按钮</span></td><td><span>改 <code>query</code> 里的字段</span></td></tr>
+            <tr><td><span>表格</span></td><td><span><code>el-table</code> + <code>el-table-column</code>，状态列用插槽渲染 Tag</span></td><td><span>改列和 <code>prop</code> 字段名</span></td></tr>
+            <tr><td><span>分页</span></td><td><span><code>el-pagination</code>，页码和每页条数双向绑定</span></td><td><span>一般是后端返回 <code>totalPages</code> 的对照</span></td></tr>
+            <tr><td><span>弹窗表单</span></td><td><span>新增和编辑共用一个 <code>el-dialog</code>，靠 <code>editingId</code> 区分</span></td><td><span>换 <code>form</code> 字段和 <code>rules</code></span></td></tr>
+            <tr><td><span>删除确认</span></td><td><span><code>ElMessageBox.confirm</code>，用户取消就 return</span></td><td><span>换接口地址</span></td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><b>只改一处就能接后端：</b><code class="inline">fetchList()</code> 里标了 TODO 的那两行，换成 <code class="inline">http.get('/mes/work-order', { params: query })</code>。其余逻辑（loading、分页、重置、刷新）都不用动。</div>
+      </div>
+    </section>
+
+    <!-- ===== ④ 目录地图 ===== -->
+    <section id="map">
+      <h2>④ 目录地图</h2>
+      <p class="lead">知道每个文件管什么，比记住语法更重要。</p>
+      <div class="card">
+        <table>
+          <thead><tr><th style="width:42%">路径</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td><span><code>src/views/</code></span></td><td><span>页面。一个目录一个页面，<code>index.vue</code> 是入口</span></td></tr>
+            <tr><td><span><code>src/layouts/</code></span></td><td><span>外壳布局，登录/注册共用 <code>AuthLayout.vue</code></span></td></tr>
+            <tr><td><span><code>src/api/</code></span></td><td><span>接口函数，一个文件对一组后端接口</span></td></tr>
+            <tr><td><span><code>src/http/request.ts</code></span></td><td><span>axios 实例：自动带 token、200 里的业务码分流、1001 自动刷新</span></td></tr>
+            <tr><td><span><code>src/store/</code></span></td><td><span>全局状态（登录用户、菜单权限），刷新页面不丢</span></td></tr>
+            <tr><td><span><code>src/router/</code></span></td><td><span>路由表和登录守卫，没登录一律回 /login</span></td></tr>
+            <tr><td><span><code>src/styles/</code></span></td><td><span>全局样式和主题变量，改主色改这里的 <code>--mo-primary</code></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ⑤ 十个坑 ===== -->
+    <section id="errors">
+      <h2>⑤ 十个常见坑</h2>
+      <p class="lead">下面这些，第一次写页面基本都会撞一遍。撞上了回来查表。</p>
+      <div class="card">
+        <table>
+          <thead><tr><th style="width:44%">现象</th><th>原因与解法</th></tr></thead>
+          <tbody>
+            <tr><td><span>改了变量，页面不动</span></td><td><span>变量不是用 <code>ref</code>/<code>reactive</code> 声明的普通 <code>let</code>，Vue 跟踪不到。或者漏了 <code>.value</code></span></td></tr>
+            <tr><td><span>控制台 <code>xxx is not a function</code></span></td><td><span>多半是对 <code>ref</code> 直接调方法，应该 <code>xxx.value.方法()</code></span></td></tr>
+            <tr><td><span>列表删了一行，显示串了</span></td><td><span><code>v-for</code> 没写 <code>:key</code>，或者 key 用了数组索引而不是主键 id</span></td></tr>
+            <tr><td><span>页面一片空白，控制台报错</span></td><td><span>模板里访问了不存在的字段，比如接口还没回来就 <code>row.xxx</code>。用 <code>?.</code> 或 <code>v-if</code> 兜住</span></td></tr>
+            <tr><td><span>按钮一直转圈</span></td><td><span><code>loading</code> 只在成功分支复了位，报错分支没复位。改用 <code>finally</code></span></td></tr>
+            <tr><td><span>查完还是看到空数据</span></td><td><span>查询时忘了把 <code>pageIndex</code> 重置为 1</span></td></tr>
+            <tr><td><span>样式写了不生效</span></td><td><span><code>&lt;style scoped&gt;</code> 管不到子组件内部，要用 <code>:deep(.el-xxx)</code> 穿透</span></td></tr>
+            <tr><td><span>提示弹了两次</span></td><td><span>请求拦截器和页面 <code>catch</code> 都弹了。给请求加 <code>{ silent: true }</code>，由页面自己提示</span></td></tr>
+            <tr><td><span>刷新页面掉登录</span></td><td><span>token 没进持久化，或者 <code>pinia-plugin-persistedstate</code> 版本和 pinia 2.x 不匹配（要用 ^3.2.1）</span></td></tr>
+            <tr><td><span>数字 ID 变成 000000</span></td><td><span>后端雪花 ID 超出 JS 安全整数，前端一律当 string 处理，别转 number</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ⑥ 练手任务 ===== -->
+    <section id="tasks">
+      <h2>⑥ 三个练手任务</h2>
+      <p class="lead">从易到难，每个都能在半小时内做完，做完就有反馈。</p>
+      <div class="card">
+        <h3><em>任务 1</em>改皮肤</h3>
+        <p>把 <code class="inline">src/styles/index.css</code> 里的 <code class="inline">--mo-primary</code> 改成别的颜色，再改登录页的标题文字。跑 <code class="inline">npm run dev</code> 看热更新。目的：确认你敢改、改错能恢复。</p>
+      </div>
+      <div class="card">
+        <h3><em>任务 2</em>加一个字段</h3>
+        <p>给 <code class="inline">/demo/list</code> 的工单加一个"客户"字段：<code class="inline">WorkOrder</code> 加属性、mock 数据补值、表格加一列、弹窗表单加一个输入框。四个动作，正好对应数据、展示、录入三条链路。</p>
+      </div>
+      <div class="card">
+        <h3><em>任务 3</em>换一个真实业务</h3>
+        <p>复制 <code class="inline">views/demo/list/index.vue</code> 成 <code class="inline">views/purchase/order/index.vue</code>，把工单换成采购订单（字段：单号、供应商、金额、状态、下单日期），路由加一条。这就是你第一个真正的业务页面。</p>
+        <div class="tip">三个任务都卡住不要硬扛，把报错原文发我，我告诉你改哪一行。</div>
+      </div>
+    </section>
+
+    <!-- ===== ⑦ 查哪里 ===== -->
+    <section id="where">
+      <h2>⑦ 遇到问题查哪里</h2>
+      <div class="card">
+        <ul class="tight">
+          <li><b>语法问题</b>：Vue 官方中文文档 → 只读"快速上手 / 模板语法 / 响应式基础"三页，<span>cn.vuejs.org</span></li>
+          <li><b>组件怎么用</b>：Element Plus 官方文档，直接搜组件名，看"基础用法"那段代码抄</li>
+          <li><b>项目里怎么写</b>：先看 <code class="inline">views/login/index.vue</code>（表单场景）和 <code class="inline">views/demo/list/index.vue</code>（列表场景），90% 的情况能照抄</li>
+          <li><b>接口怎么调</b>：看 <code class="inline">src/api/auth.ts</code> 的三行写法，照着加函数</li>
+          <li><b>实在不懂</b>：把报错原文和文件路径发出来，别只描述"报错了"</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>MetaOrder · Web ERP 前端上手材料 · 配套代码在 Web/docs 与 src/views/demo</footer>
+  </main>
+</div>
+
+<script>
+  // 滚动高亮：滚到哪一节，左侧目录高亮哪一条
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var sections = links
+      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+      .filter(Boolean);
+
+    function setActive(id) {
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+  })();
+</script>
+</body>
+</html>
