@@ -17,11 +17,11 @@
 
 ## 二、数据库已经初始化好了
 
-服务器 `120.26.236.226` 的 MySQL 原来是空的（只有系统库），现已执行 `sql/init.sql`：
+服务器 `<服务器IP>` 的 MySQL 原来是空的（只有系统库），现已执行 `sql/init.sql`：
 
 - 建了 4 个库：`sys_db`、`log_db`、`erp_db`、`mes_db`
 - `sys_db` 下 15 张业务表，`log_db` 下日志表 `sys_system_log_202612`
-- 内置账号：**admin / admin123**（ID=1，密码哈希 = `MD5(密码 + 用户ID)`）
+- 内置账号：**admin**（初始密码写在 `sql/init.sql` 的种子数据里）（ID=1，密码哈希 = `MD5(密码 + 用户ID)`）
 
 以后换机器或清库，重新跑一次即可：
 
@@ -29,14 +29,14 @@
 docker exec -i mysql mysql -uroot -p'CHANGE_ME_DB_PASSWORD' < sql/init.sql
 ```
 
-> 换密码时注意：`sys_user.password_hash` 必须重算，算法是 `MD5(明文 + 用户ID)`，小写。比如 ID=1 的用户密码 `admin123` → `MD5('admin1231')`。
+> 换密码时注意：`sys_user.password_hash` 必须重算，算法是 `MD5(明文 + 用户ID)`，小写。例如 ID=1、密码为 `abc123` → `MD5('abc1231')`。
 
 ## 三、Docker 部署（推荐）
 
 1. 把整个包传到服务器，例如 `/opt/metaorder`：
 
 ```bash
-scp -r publish root@120.26.236.226:/opt/metaorder
+scp -r publish root@<服务器IP>:/opt/metaorder
 ```
 
 2. 进目录，给脚本执行权限：
@@ -52,7 +52,7 @@ chmod +x deploy.sh
 ./deploy.sh up
 ```
 
-4. 浏览器打开 `http://120.26.236.226/`，用 `admin / admin123` 登录。
+4. 浏览器打开 `http://<服务器IP>/`，用 `admin` 与初始密码登录（初始密码见 `sql/init.sql` 里的种子哈希，首次登录后务必修改）。
 
 常用命令：
 
