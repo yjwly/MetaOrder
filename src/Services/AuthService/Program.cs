@@ -8,6 +8,7 @@ using Shared.Web.Base;
 using System.Reflection;
 using static Shared.Db.Base.DbContextSetup;
 using SharedKernel.Helper;
+using System.Text;
 using AuthService.Other;
 
 
@@ -80,14 +81,17 @@ builder.Services.AddOpenIddict()
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.Authority = builder.Configuration["Auth:Issuer"];
+        // Auth:Issuer 是自定义签发者名称（不是 URL），设 Authority 会去拉 OIDC 元数据并失败，改为本地对称密钥校验
         options.RequireHttpsMetadata = false;
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
             ValidIssuer = builder.Configuration["Auth:Issuer"],
             ValidateAudience = false,
-            ValidateLifetime = true
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Auth:SecretKey"]!))
         };
     });
 builder.Services.AddAuthorization();

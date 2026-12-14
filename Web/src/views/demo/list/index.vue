@@ -252,11 +252,11 @@ onMounted(fetchList)
       <el-table-column prop="createdAt" label="创建时间" width="170" />
       <el-table-column label="操作" width="140" fixed="right" align="center">
         <template #default="{ row }">
-          <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-          <el-button link type="danger" @click="onDelete(row)">删除</el-button>
+          <el-button link type="primary" @click="openEdit(row as WorkOrder)">编辑</el-button>
+          <el-button link type="danger" @click="onDelete(row as WorkOrder)">删除</el-button>
           <!--
             按钮级权限这样写（本项目已有 v-perm 指令）：
-            <el-button v-perm="'mes:workorder:delete'" link type="danger" @click="onDelete(row)">删除</el-button>
+            <el-button v-perm="'mes:workorder:delete'" link type="danger" @click="onDelete(row as WorkOrder)">删除</el-button>
             没有该按钮码的用户，元素会被直接移除。演示页没接权限数据，所以这里先注释掉。
           -->
         </template>

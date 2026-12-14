@@ -1,4 +1,4 @@
-﻿using AuthService.Infra.Dtos;
+using AuthService.Infra.Dtos;
 using AuthService.Service.Interface;
 using AuthService.Service.Serv;
 using Microsoft.AspNetCore.Authorization;
@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AuthService.Controllers
 {
-    [Route("api/auth/[action]")]
+    [Route("api/auth")]
     [ApiController]
     public class AuthController : ControllerBase
     {

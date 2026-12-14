@@ -1,4 +1,4 @@
-﻿using Consul;
+using Consul;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -22,6 +22,9 @@ namespace SharedKernel.Helper
         {
             var config = host.Services.GetRequiredService<IConfiguration>();
             var consulAddress = config["Consul:Address"] ?? "http://localhost:8500";
+            // 注册给别的服务用的地址（容器里要填容器名，裸机要填服务器内网/公网 IP）
+            var serviceAddress = config["Consul:ServiceAddress"];
+            if (string.IsNullOrWhiteSpace(serviceAddress)) serviceAddress = "localhost";
 
             var client = new ConsulClient(c => c.Address = new Uri(consulAddress));
 
@@ -32,11 +35,11 @@ namespace SharedKernel.Helper
             {
                 ID = serviceId,
                 Name = serviceName,
-                Address = "localhost",
+                Address = serviceAddress,
                 Port = port,
                 Check = new AgentServiceCheck
                 {
-                    HTTP = $"http://localhost:{port}/health",
+                    HTTP = $"http://{serviceAddress}:{port}/health",
                     Interval = TimeSpan.FromSeconds(10),
                     Timeout = TimeSpan.FromSeconds(5)
                 }
