@@ -123,8 +123,6 @@ using (var scope = app.Services.CreateScope())
     await initializer.InitApiResourcesAsync();
 }
 
-app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseAuthorization();
 
